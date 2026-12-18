@@ -15,6 +15,9 @@ public class MapInfoMod implements ModInitializer {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 MapInfo.claimDuplicates(player);
             }
+
+            // Enviar los píxeles de los mapas que hay en contenedores abiertos.
+            MapPreviewSync.tick(server);
         });
     }
 }
